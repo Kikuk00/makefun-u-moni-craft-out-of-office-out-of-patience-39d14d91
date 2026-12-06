@@ -14,6 +14,10 @@ REPLY = (
     "has been forwarded to HR."
 )
 
+# Bounty entries must stay a single short line; guard against
+# accidental growth if the reply text is ever edited.
+MAX_LINE_CHARS = 160
+
 
 def pick_output_dir():
     """Return the first usable output directory."""
@@ -24,6 +28,7 @@ def pick_output_dir():
 
 
 def main():
+    assert 1 <= len(REPLY) <= MAX_LINE_CHARS, "reply must be one short line"
     out_dir = pick_output_dir()
     os.makedirs(out_dir, exist_ok=True)
     target = os.path.join(out_dir, "entry.txt")
